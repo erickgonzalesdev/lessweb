@@ -1,0 +1,145 @@
+# lessweb — Project Context
+
+You are building a **minimal design system, component library, and project template** for Golang + HTMX web applications.
+
+The aesthetic and philosophy are "web suckless": simple, clear, frugal, functional. Inspired by:
+
+- mox (mail server web UIs)
+- Miniflux (feed reader)
+- gamja (IRC web client)
+
+Follow the user's design preferences: **Geist** sans-serif as the primary font, **Instrument Serif** for long-form reading, Swiss style (precise, grid-based, high-contrast, minimal).
+
+## Core Principles
+
+1. **Justification** — Every pixel must have a reason. If an element is there "just because," remove it.
+2. **Typographic dominance** — Hierarchy comes from size, weight, and spacing, not from boxes, shadows, or icons.
+3. **Material honesty** — No fake depth. Avoid drop shadows, heavy gradients, and 3D effects.
+4. **Silent grid** — Alignment creates order. Use consistent spacing instead of borders to group related items.
+5. **Proximity and void** — Whitespace is structural. Use it to group, separate, and guide.
+6. **Content first** — The interface frames the work. Do not compete with the user's content.
+7. **Progressive enhancement** — Semantic HTML works without JavaScript. HTMX adds interactivity on top.
+8. **Keyboard first** — Focus states are clear. Common actions have shortcuts where appropriate.
+9. **Density where useful, space where reading** — Lists and tables can be dense. Long-form content gets comfortable measure and line height.
+10. **Restraint** — Limited palette. One accent color at most. Prefer near-monochrome.
+
+## Visual Language
+
+### Colors (CSS custom properties)
+
+Light theme (default):
+```css
+--bg: #ffffff;
+--bg-subtle: #f8f8f8;
+--fg: #111111;
+--fg-muted: #666666;
+--border: #e5e5e5;
+--accent: #111111;          /* or a single restrained accent */
+--accent-fg: #ffffff;
+--selection: #e0e0e0;
+```
+
+Dark theme (`prefers-color-scheme: dark` or `.dark` class):
+```css
+--bg: #111111;
+--bg-subtle: #1a1a1a;
+--fg: #eeeeee;
+--fg-muted: #999999;
+--border: #2a2a2a;
+--accent: #eeeeee;
+--accent-fg: #111111;
+--selection: #333333;
+```
+
+Use a single accent only when it carries meaning (links, primary action, current selection). Prefer black/white contrast.
+
+### Typography
+
+- Primary: `Geist`, `system-ui`, sans-serif
+- Long-form / reading: `Instrument Serif`, Georgia, serif
+- Monospace (code, technical data): `Geist Mono` or `ui-monospace`
+
+Scale (example):
+- Body: 16px / 1.5
+- Small: 14px / 1.45
+- Heading 1: 2rem / 1.2
+- Heading 2: 1.5rem / 1.3
+- Heading 3: 1.25rem / 1.4
+
+Line length for reading: ~65–75 characters.
+
+### Spacing
+
+Use a simple scale: 4, 8, 12, 16, 24, 32, 48, 64 px.
+
+Prefer margin for separation, padding for internal breathing room.
+
+### Components (minimal set)
+
+Build these as reusable HTML fragments / Go template partials that work with HTMX:
+
+- **Layout**: header (minimal), main content area, optional sidebar
+- **Navigation**: simple list of links, current item marked by weight or subtle background
+- **Buttons**: text or borderless by default. Primary action may have filled background. No rounded corners beyond 2–4px if any.
+- **Forms**: labeled inputs, native controls. Clear focus rings. Submit on Enter.
+- **Tables / lists**: dense, readable. Hover or selection state via background only.
+- **Messages / status**: plain text or minimal indicator. No colorful badges unless they convey state.
+- **Dialogs**: native `<dialog>` when needed.
+- **Loading**: HTMX indicators (e.g. `htmx-indicator` class or simple text).
+
+All interactive elements must have visible focus states.
+
+### HTMX Patterns
+
+- Prefer `hx-get` / `hx-post` with `hx-target` and `hx-swap="innerHTML"` or `outerHTML`.
+- Use `hx-indicator` for feedback.
+- Keep responses as HTML fragments, not JSON.
+- Support progressive enhancement: forms work without HTMX.
+- Keyboard shortcuts can be added via small Alpine-like behavior or pure HTMX + tiny JS only when necessary. Prefer none.
+
+### Go Structure (template project)
+
+```
+cmd/server/main.go
+internal/
+  handler/
+  template/          # or use embed
+  model/
+static/
+  css/app.css
+  js/htmx.min.js     # or CDN
+templates/
+  base.html
+  components/
+```
+
+- Embed static assets with `embed.FS`.
+- Use `html/template` with a clean base layout.
+- Single binary.
+- Minimal dependencies (chi or stdlib router is fine; prefer stdlib if practical).
+
+## What to Avoid
+
+- Tailwind, DaisyUI, Pico, or any large CSS framework
+- React, Vue, Svelte, or client-side component frameworks
+- Heavy animations (>150ms)
+- Drop shadows, borders on every element, icons for decoration
+- Purple/neon/gold accents
+- Generic "SaaS dashboard" aesthetics
+- Client-side state management beyond what HTMX provides
+
+## Deliverables Expected
+
+When asked to implement the system, produce:
+
+1. **Design tokens** — CSS custom properties file
+2. **Base stylesheet** — typography, layout, forms, tables, focus, dark mode
+3. **Component examples** — HTML + Go template snippets for common patterns
+4. **Starter template** — Minimal Go + HTMX application with base layout, one example page, and HTMX interaction
+5. **Documentation** — Short notes in `design/` explaining decisions
+
+## Tone
+
+Write code and comments that are clear and concise. Prefer readability over cleverness. The resulting UIs should feel like tools: fast, quiet, and trustworthy.
+
+When generating UI, always ask: "Would this feel at home next to Miniflux or mox?"
