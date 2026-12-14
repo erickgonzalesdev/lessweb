@@ -34,21 +34,32 @@ Fonts: **Geist** (sans) primary, **Instrument Serif** for long-form reading wher
 
 ```
 lessweb/
-├── README.md
-├── CONTEXT.md          # Project context for Grok Build / AI-assisted development
-├── design/             # Design tokens, principles, examples
-├── components/         # Reusable HTML fragments and Go template helpers
-├── template/           # Starter application
-└── examples/           # Small reference implementations
+├── cmd/server/         # Starter application
+├── components/         # HTML fragments and text helpers
+├── design/             # Tokens, base CSS, decisions
+├── examples/           # Static reference pages
+├── internal/           # In-memory store and HTTP handlers
+├── static/             # Geist, Instrument Serif, HTMX
+├── templates/          # Page templates
+├── CONTEXT.md          # Project context for further work
+└── README.md
 ```
 
-## Getting Started with Grok Build
+## Run
 
-1. Create a new Grok Build session.
-2. Provide `CONTEXT.md` as the project context / system prompt.
-3. Ask it to generate the design system, component library, and starter template according to the principles in that file.
+Requires Go 1.22 or newer.
 
-The context file is written so an AI can produce consistent, high-quality output that matches this aesthetic without further hand-holding.
+```sh
+go run ./cmd/server
+```
+
+Open http://127.0.0.1:8080. The library filters, adds a note, and marks it read. Components are at `/components`. Theme is a cookie. `design/NOTES.md` records the decisions.
+
+```sh
+go test ./...
+```
+
+`examples/list.html` and `examples/reading.html` are the same markup without the server. Fonts load when the pages are served by the app; opened as files, they fall back to Georgia and system-ui.
 
 ## Inspirations (what to emulate)
 
@@ -65,8 +76,8 @@ The context file is written so an AI can produce consistent, high-quality output
 
 ## License
 
-MIT (to be added)
+MIT. See `LICENSE`. Fonts are SIL Open Font License (`static/fonts/*OFL.txt`). HTMX is Zero-Clause BSD (`static/js/htmx.LICENSE.txt`).
 
 ## Status
 
-Initial repository. Design system and template to be developed in Grok Build using `CONTEXT.md`.
+Starter is runnable: tokens, base CSS, component gallery, and a small library with HTMX on top of plain HTML forms.

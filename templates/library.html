@@ -1,0 +1,37 @@
+{{define "library"}}
+<!DOCTYPE html>
+<html lang="en"{{template "themeAttr" .}}>
+<head>
+{{template "head" .}}
+<script src="/static/js/library.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  {{template "header" .}}
+  <main id="content" class="wrap">
+    <h1>Library</h1>
+    <p class="lead">Notes kept in memory. Filter with the field, or press <kbd>/</kbd>.</p>
+    <form class="filter" action="/" method="get" role="search">
+      <label for="q">Filter</label>
+      <input id="q" type="search" name="q" value="{{.Query}}" placeholder="Title or text" autocomplete="off" hx-get="/items" hx-trigger="input changed delay:200ms, search" hx-target="#list" hx-swap="outerHTML" hx-push-url="false">
+    </form>
+    <p id="form-error" class="message" role="alert" {{if not .Error}}hidden{{end}}>{{.Error}}</p>
+    <details class="compose"{{if .Error}} open{{end}}>
+      <summary>New note</summary>
+      <form class="stack" action="/items" method="post" hx-post="/items" hx-target="#list" hx-swap="outerHTML" hx-disabled-elt="find button" hx-on::after-request="if (event.detail.successful) { this.reset(); var q = document.getElementById('q'); if (q) q.value = ''; var e = document.getElementById('form-error'); if (e) { e.hidden = true; e.textContent = ''; } }">
+        <label>Title
+          <input name="title" type="text" required maxlength="200" value="{{.DraftTitle}}">
+        </label>
+        <label>Text
+          <textarea name="body" required rows="6" maxlength="20000">{{.DraftBody}}</textarea>
+        </label>
+        <div>
+          <button class="primary" type="submit">Add note</button>
+        </div>
+      </form>
+    </details>
+    {{template "list" .}}
+  </main>
+</body>
+</html>
+{{end}}

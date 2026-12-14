@@ -1,0 +1,8 @@
+{{define "item"}}
+<article class="entry{{if not .Read}} unread{{end}}">
+  <a href="/items/{{.ID}}">
+    <span class="entry-title">{{.Title}}</span>
+    <span class="entry-meta">{{excerpt .Body}} · {{minutes .Body}} min{{if not .Read}} · Unread{{end}}</span>
+  </a>
+</article>
+{{end}}
