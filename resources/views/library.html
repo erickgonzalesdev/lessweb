@@ -2,10 +2,11 @@
 
 {{define "content"}}
 <h1>Library</h1>
-<p class="lead">Notes live in PocketBase. Filter with the field, or press <kbd>/</kbd>.</p>
+<p class="lead">The shelf is shared. A note you add while signed in stays yours. <a href="/guide">How this is built</a>. Filter with the field, or press <kbd>/</kbd>.</p>
 <form class="filter" action="/" method="get" role="search">
   <label for="q">Filter</label>
-  <input id="q" type="search" name="q" value="{{.Query}}" placeholder="Title or text" autocomplete="off" hx-get="/items" hx-trigger="input changed delay:200ms, search" hx-target="#list" hx-swap="outerHTML" hx-push-url="false">
+  <input id="q" type="search" name="q" value="{{.Query}}" placeholder="Title or text" autocomplete="off" hx-get="/items{{if .Mine}}?mine=1{{end}}" hx-trigger="input changed delay:200ms, search" hx-target="#list" hx-swap="outerHTML" hx-push-url="false">
+  {{if .Mine}}<input type="hidden" name="mine" value="1">{{end}}
 </form>
 <p id="form-error" class="message" role="alert" {{if not .Error}}hidden{{end}}>{{.Error}}</p>
 <details class="compose"{{if .Error}} open{{end}}>
@@ -26,6 +27,11 @@
     </div>
   </form>
 </details>
-{{if .Tag}}<p class="byline">Tag <a class="tag" href="/?tag={{.Tag}}">{{.Tag}}</a> <a href="/">Clear</a></p>{{end}}
+{{if or .Tag .Mine .User.ID}}
+<p class="byline">
+  {{if .User.ID}}{{if .Mine}}<a href="/" >All</a>{{else}}<a href="/?mine=1">Mine</a>{{end}}{{end}}
+  {{if .Tag}}Tag <a class="tag" href="/?tag={{.Tag}}">{{.Tag}}</a> <a href="/">Clear</a>{{end}}
+</p>
+{{end}}
 {{template "list" .}}
 {{end}}

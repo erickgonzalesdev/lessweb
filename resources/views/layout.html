@@ -15,8 +15,21 @@
       <a class="wordmark" href="/">lessweb</a>
       <nav class="nav" aria-label="Primary">
         <a href="/"{{if eq .Page "library"}} aria-current="page"{{end}}>Library</a>
+        <a href="/guide"{{if eq .Page "guide"}} aria-current="page"{{end}}>Guide</a>
         <a href="/components"{{if eq .Page "components"}} aria-current="page"{{end}}>Components</a>
       </nav>
+      <div class="tools">
+      <div class="account">
+        {{if .User.ID}}
+        <span class="who">{{.User.Email}}</span>
+        <form action="/logout" method="post">
+          {{csrfField}}
+          <button type="submit">Sign out</button>
+        </form>
+        {{else}}
+        <a href="/sign-in">Sign in</a>
+        {{end}}
+      </div>
       <form class="theme" action="/theme" method="post">
         {{csrfField}}
         <input type="hidden" name="next" value="{{.Path}}">
@@ -26,6 +39,7 @@
           <button type="submit" name="theme" value="system" aria-pressed="{{if eq .Theme "system"}}true{{else}}false{{end}}">System</button>
         </div>
       </form>
+      </div>
     </div>
   </header>
   <main id="content" class="wrap">

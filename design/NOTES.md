@@ -24,6 +24,18 @@ The scale is 4, 8, 12, 16, 24, 32, 48, 64. Related things sit closer than unrela
 
 A library row is a Lobsters story and a sourcehut index entry: the title is the link, and the line under it is the date, the length, unread, and tags. Tags are monospace, bordered, and not colored by category. A tag link uses `?tag=` and matches that tag only. The filter field stays a text search.
 
+## Document
+
+A running sentence uses a real link: underlined, in the link blue. Chrome stays the text color. The guide is a document on purpose. The plain-document sites (motherfuckingwebsite.com and the quieter pages after it) supply that rule, and only that rule. The rest of the interface stays a tool.
+
+mox comes first: do the task, then stop. gamja is the chrome, one line of links and then the work. Miniflux is the reading. Sourcehut and Lobsters are the list.
+
+## Accounts
+
+An account is a PocketBase `users` record. The session cookie stores its id. Register and sign in are ordinary forms. No mail is sent.
+
+A note with an empty owner is on the shared shelf. A note written while signed in keeps that account's id and is listed for them alone. `/` shows the shelf plus yours. `/?mine=1` is only yours.
+
 ## Interaction
 
 Server-rendered HTML works without JavaScript.
@@ -35,10 +47,10 @@ Server-rendered HTML works without JavaScript.
 
 Responses that HTMX swaps are HTML fragments. There is no JSON for the same data.
 
-`/` focuses the filter when a field is not already focused.
+`/` focuses the filter when a field is not already focused. Pages without the filter field ignore the key.
 
 Focus is a 2px ring in the text color, offset so it is not clipped. The skip link is the first tab stop.
 
 ## What is left out
 
-No CSS framework, no client framework, no icon set, no shadows, no radius above 2px. Notes are PocketBase records. Laravel adds the CSRF field on each form. There are still no accounts.
+No CSS framework, no client framework, no icon set, no shadows, no radius above 2px. Notes are PocketBase records. Laravel adds the CSRF field on each form. Accounts are PocketBase users, not a second user system.

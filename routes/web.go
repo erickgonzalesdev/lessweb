@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/account"
 	"app/handlers/components"
 	"app/handlers/notes"
 	"app/handlers/theme"
@@ -19,6 +20,12 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Post("/items", notes.Store)
 	route.Get("/items/{id}", notes.Show)
 	route.Post("/items/{id}/read", notes.Read)
+	route.Get("/guide", account.Guide)
+	route.Get("/sign-in", account.SignIn)
+	route.Post("/sign-in", account.Store)
+	route.Get("/register", account.Register)
+	route.Post("/register", account.Create)
+	route.Post("/logout", account.Destroy)
 	route.Get("/components", components.Show)
 	route.Post("/theme", theme.Update)
 	route.Get("/favicon.ico", func(*web.Request) *web.Response {

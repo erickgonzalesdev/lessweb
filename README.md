@@ -4,11 +4,12 @@ Minimal design system, component library, and project template for **Golang + HT
 
 Follows the design, aesthetics, and functionality of "web suckless" UIs:
 
-- [mox](https://github.com/mjl-/mox) — plain, functional, low-maintenance mail server interfaces
-- [Miniflux](https://github.com/miniflux/v2) — minimalist, opinionated, distraction-free feed reader
-- [gamja](https://codeberg.org/emersion/gamja) — simple, lightweight IRC web client
+- [mox](https://github.com/mjl-/mox) — plain, functional, low-maintenance mail server interfaces. This is the bar.
+- [gamja](https://codeberg.org/emersion/gamja) — one line of links, then the work
+- [Miniflux](https://github.com/miniflux/v2) — the reading view: measure, title, text
 - [sourcehut](https://sourcehut.org/) and [sr.ht](https://sr.ht/) — plain documents, visible links, lists that work without JavaScript
 - [Lobsters](https://lobste.rs/) — a dense story list: title, byline, and small tags
+- [motherfuckingwebsite.com](https://motherfuckingwebsite.com/) — a page is text, and a link looks like a link. That rule, and not the rest of the joke, is what the guide follows.
 
 ## Philosophy
 
@@ -60,7 +61,7 @@ go run . key:generate
 go run .
 ```
 
-Open http://127.0.0.1:8000. The library filters, adds a note, and marks it read. Components are at `/components`. Theme is a cookie. Notes persist in `storage/pb_data` until that directory is removed. `design/NOTES.md` records the design decisions.
+Open http://127.0.0.1:8000. The library filters, adds a note, and marks it read. `/guide` is the document. `/register` and `/sign-in` create a PocketBase user and keep the id in the session cookie. A note added while signed in belongs to that account. The shelf stays readable without one. Components are at `/components`. Theme is a cookie. Notes and accounts persist in `storage/pb_data` until that directory is removed. `design/NOTES.md` records the design decisions.
 
 ```sh
 go test ./...
@@ -93,9 +94,9 @@ Cloudflare Workers cannot run this process. A Workers build that still runs `npx
 
 ## Inspirations (what to emulate)
 
-- **Miniflux**: Distraction-free reading view, keyboard navigation, light/dark + serif/sans themes, high information density in lists, clean article rendering.
-- **mox**: Functional admin and webmail interfaces that prioritize tasks over polish. Plain, fast, low visual noise.
+- **mox**: Functional admin and webmail interfaces that prioritize tasks over polish. Plain, fast, low visual noise. First.
 - **gamja**: Lightweight client UI focused on the conversation. Minimal chrome, clear hierarchy, works as a tool.
+- **Miniflux**: Distraction-free reading view, keyboard navigation, light/dark + serif/sans themes, high information density in lists, clean article rendering.
 - **sourcehut**: A document, not a dashboard. Links look like links. Indexes are titles plus a short byline. The page works if the script never loads.
 - **Lobsters**: The list is the product. A title, then date, state, and a few tags. Dense enough to scan, quiet enough to read.
 

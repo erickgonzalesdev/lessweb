@@ -81,6 +81,8 @@ button.primary:disabled {
 
 input[type="text"],
 input[type="search"],
+input[type="email"],
+input[type="password"],
 textarea,
 select {
   width: 100%;
@@ -168,8 +170,42 @@ kbd {
   font-weight: 560;
 }
 
-.theme {
+.tools {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
   margin-left: auto;
+}
+
+.account {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: 14px;
+}
+
+.account .who {
+  color: var(--fg-muted);
+}
+
+.account a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.account a:hover,
+.account button:hover {
+  color: var(--fg);
+}
+
+.account button {
+  padding: 0;
+  color: var(--fg-muted);
+}
+
+.theme {
+  margin-left: 0;
 }
 
 .theme-set {
@@ -325,7 +361,7 @@ a.tag:hover {
 }
 
 .prose h1 {
-  margin: 0 0 var(--space-2);
+  margin: var(--space-6) 0 var(--space-4);
   font-family: var(--font-serif);
   font-size: 2rem;
   font-weight: 400;
@@ -344,7 +380,9 @@ a.tag:hover {
 
 .prose a {
   color: var(--link);
+  text-decoration: underline;
   text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .prose a:hover {
@@ -456,7 +494,15 @@ dialog::backdrop {
   font-size: 14px;
 }
 
+.lead a,
+.note a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 640px) {
+  .tools,
   .theme {
     margin-left: 0;
   }
