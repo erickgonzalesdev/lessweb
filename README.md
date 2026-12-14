@@ -70,7 +70,7 @@ go test ./...
 
 ## Railway
 
-`railway.json` builds the `Dockerfile` and checks `GET /up`. The container listens on `0.0.0.0` and Railway's `PORT`. Notes are PocketBase's SQLite files. Mount a volume at `/data` and set `PB_DATA=/data` so a new deploy keeps them.
+`railway.json` builds the `Dockerfile` and checks `GET /up`. The container listens on `0.0.0.0` and Railway's `PORT`. In production the server trusts `APP_URL`, `*.up.railway.app`, `*.railway.internal`, and localhost, so the public Railway hostname and the `/up` health check both pass. Notes are PocketBase's SQLite files. Mount a volume at `/data` and set `PB_DATA=/data` so a new deploy keeps them.
 
 Set these variables on the service. Do not commit `APP_KEY`.
 
