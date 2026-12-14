@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List · lessweb</title>
+<link rel="stylesheet" href="../design/base.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="wordmark" href="../examples/list.html">lessweb</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../examples/list.html" aria-current="page">Library</a>
+        <a href="../examples/reading.html">Reading</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Library</h1>
+    <p class="lead">Static markup for the list. The running app is <code>go run ./cmd/server</code>.</p>
+    <form class="filter" action="#" method="get" role="search">
+      <label for="q">Filter</label>
+      <input id="q" type="search" name="q" placeholder="Title or text">
+    </form>
+    <article class="entry unread">
+      <a href="reading.html">
+        <span class="entry-title">Measure and silence</span>
+        <span class="entry-meta">Long text wants a measure around sixty-five characters. · 1 min · Unread</span>
+      </a>
+    </article>
+    <article class="entry">
+      <a href="reading.html">
+        <span class="entry-title">Every element earns its place</span>
+        <span class="entry-meta">A screen is finished when nothing else can be removed. · 1 min</span>
+      </a>
+    </article>
+  </main>
+</body>
+</html>
