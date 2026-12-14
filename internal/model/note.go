@@ -10,4 +10,5 @@ type Note struct {
 	Body    string
 	Created time.Time
 	Read    bool
+	Tags    []string
 }

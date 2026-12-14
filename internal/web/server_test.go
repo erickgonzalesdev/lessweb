@@ -54,6 +54,18 @@ func TestLibraryAndFilter(t *testing.T) {
 	if strings.Contains(body, "data-theme=") {
 		t.Fatal("system theme should not set data-theme")
 	}
+	if !strings.Contains(body, `class="tag"`) || !strings.Contains(body, `href="/?tag=html"`) {
+		t.Fatal("expected tags on the library list")
+	}
+	exact := do(t, h, http.MethodGet, "/?tag=reading", nil, false)
+	exactBody := exact.Body.String()
+	if !strings.Contains(exactBody, "Measure and silence") || strings.Contains(exactBody, "Type does the work") {
+		t.Fatal("exact tag filter failed")
+	}
+	byTag := do(t, h, http.MethodGet, "/?q=design", nil, false)
+	if !strings.Contains(byTag.Body.String(), "Every element earns its place") || strings.Contains(byTag.Body.String(), "HTML first") {
+		t.Fatal("tag filter failed")
+	}
 
 	frag := do(t, h, http.MethodGet, "/items?q=sixty-five", nil, true)
 	if frag.Code != http.StatusOK {
@@ -217,6 +229,19 @@ func TestStaticAndGallery(t *testing.T) {
 	gal := do(t, h, http.MethodGet, "/components", nil, false)
 	if gal.Code != http.StatusOK || !strings.Contains(gal.Body.String(), "Open dialog") {
 		t.Fatal(gal.Code)
+	}
+}
+
+func TestParseTags(t *testing.T) {
+	got := parseTags(" HTML, reading\nhtml #type bad! -no")
+	want := []string{"html", "reading", "type"}
+	if len(got) != len(want) {
+		t.Fatal(got)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatal(got)
+		}
 	}
 }
 

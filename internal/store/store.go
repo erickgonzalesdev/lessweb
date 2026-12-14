@@ -22,6 +22,7 @@ func Seed() *Store {
 		{
 			ID:      4,
 			Title:   "HTML first",
+			Tags:    []string{"html"},
 			Created: date(2026, 12, 12),
 			Body: "The page is a form and a list. Submitting the form stores a note and returns the list. Filtering is a GET with a query string. Both work if the script never loads.\n\n" +
 				"HTMX replaces the list or the read state in place. The response is HTML, not a JSON payload the client has to interpret. When that is enough, there is no reason to add a second representation.",
@@ -29,6 +30,7 @@ func Seed() *Store {
 		{
 			ID:      3,
 			Title:   "Measure and silence",
+			Tags:    []string{"reading"},
 			Created: date(2026, 12, 9),
 			Body: "Long text wants a measure around sixty-five characters. Wider than that, the eye loses the start of the next line. Narrower, the rhythm breaks too often.\n\n" +
 				"Whitespace is doing structural work. It groups a title with its paragraph and separates one note from the next. A line between them would only repeat what the space already said.",
@@ -36,6 +38,7 @@ func Seed() *Store {
 		{
 			ID:      2,
 			Title:   "Type does the work",
+			Tags:    []string{"type"},
 			Created: date(2026, 12, 5),
 			Read:    true,
 			Body: "Geist carries the interface: navigation, lists, forms, and metadata. Instrument Serif is reserved for reading, where a longer line and a softer rhythm help.\n\n" +
@@ -44,6 +47,7 @@ func Seed() *Store {
 		{
 			ID:      1,
 			Title:   "Every element earns its place",
+			Tags:    []string{"design"},
 			Created: date(2026, 12, 2),
 			Read:    true,
 			Body: "A screen is finished when nothing else can be removed. The test is practical: if the task still makes sense without the element, the element was decoration.\n\n" +
@@ -54,19 +58,34 @@ func Seed() *Store {
 	return &Store{next: 5, notes: notes}
 }
 
-// List returns notes whose title or body contains query, ignoring case.
-// An empty query returns every note. The slice is a copy.
-func (s *Store) List(query string) []model.Note {
+// List returns a copy of the notes that match query and tag.
+// query matches title, body, or tags, ignoring case. An empty query matches all.
+// tag matches a tag exactly, ignoring case. An empty tag matches all.
+func (s *Store) List(query, tag string) []model.Note {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	q := strings.ToLower(strings.TrimSpace(query))
+	tag = strings.ToLower(strings.TrimSpace(tag))
 	out := make([]model.Note, 0, len(s.notes))
 	for _, n := range s.notes {
-		if q == "" || strings.Contains(strings.ToLower(n.Title+"\n"+n.Body), q) {
-			out = append(out, n)
+		if q != "" && !strings.Contains(strings.ToLower(n.Title+"\n"+n.Body+"\n"+strings.Join(n.Tags, " ")), q) {
+			continue
 		}
+		if tag != "" && !hasTag(n, tag) {
+			continue
+		}
+		out = append(out, n)
 	}
 	return out
+}
+
+func hasTag(n model.Note, tag string) bool {
+	for _, t := range n.Tags {
+		if strings.ToLower(t) == tag {
+			return true
+		}
+	}
+	return false
 }
 
 // Get returns the note with id.
@@ -82,13 +101,14 @@ func (s *Store) Get(id int) (model.Note, bool) {
 }
 
 // Add stores a note at the top of the library and returns it.
-func (s *Store) Add(title, body string) model.Note {
+func (s *Store) Add(title, body string, tags []string) model.Note {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	n := model.Note{
 		ID:      s.next,
 		Title:   title,
 		Body:    body,
+		Tags:    tags,
 		Created: time.Now().UTC(),
 	}
 	s.next++

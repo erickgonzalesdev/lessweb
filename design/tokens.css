@@ -42,6 +42,8 @@
   --border: #e5e5e5;
   --accent: #111111;
   --accent-fg: #ffffff;
+  --link: #0242f2;
+  --link-hover: #0036c4;
   --selection: #e0e0e0;
   --font-sans: "Geist", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -55,7 +57,7 @@
   --space-7: 48px;
   --space-8: 64px;
   --measure: 66ch;
-  --page: 40rem;
+  --page: 46rem;
 }
 
 :root[data-theme="dark"] {
@@ -67,6 +69,8 @@
   --border: #2a2a2a;
   --accent: #eeeeee;
   --accent-fg: #111111;
+  --link: #9ec1ff;
+  --link-hover: #d6e4ff;
   --selection: #333333;
 }
 
@@ -80,6 +84,8 @@
     --border: #2a2a2a;
     --accent: #eeeeee;
     --accent-fg: #111111;
+    --link: #9ec1ff;
+    --link-hover: #d6e4ff;
     --selection: #333333;
   }
 }

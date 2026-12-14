@@ -1,8 +1,11 @@
 {{define "item"}}
 <article class="entry{{if not .Read}} unread{{end}}">
-  <a href="/items/{{.ID}}">
-    <span class="entry-title">{{.Title}}</span>
-    <span class="entry-meta">{{excerpt .Body}} · {{minutes .Body}} min{{if not .Read}} · Unread{{end}}</span>
-  </a>
+  <h2><a href="/items/{{.ID}}">{{.Title}}</a></h2>
+  <p class="byline">
+    <time datetime="{{.Created.Format "2006-01-02"}}">{{.Created.Format "2 Jan 2006"}}</time>
+    · {{minutes .Body}} min
+    {{if not .Read}}· unread{{end}}
+    {{range .Tags}}<a class="tag" href="/?tag={{.}}">{{.}}</a>{{end}}
+  </p>
 </article>
 {{end}}

@@ -7,6 +7,8 @@ Follows the design, aesthetics, and functionality of "web suckless" UIs:
 - [mox](https://github.com/mjl-/mox) — plain, functional, low-maintenance mail server interfaces
 - [Miniflux](https://github.com/miniflux/v2) — minimalist, opinionated, distraction-free feed reader
 - [gamja](https://codeberg.org/emersion/gamja) — simple, lightweight IRC web client
+- [sourcehut](https://sourcehut.org/) and [sr.ht](https://sr.ht/) — plain documents, visible links, lists that work without JavaScript
+- [Lobsters](https://lobste.rs/) — a dense story list: title, byline, and small tags
 
 ## Philosophy
 
@@ -66,6 +68,8 @@ go test ./...
 - **Miniflux**: Distraction-free reading view, keyboard navigation, light/dark + serif/sans themes, high information density in lists, clean article rendering.
 - **mox**: Functional admin and webmail interfaces that prioritize tasks over polish. Plain, fast, low visual noise.
 - **gamja**: Lightweight client UI focused on the conversation. Minimal chrome, clear hierarchy, works as a tool.
+- **sourcehut**: A document, not a dashboard. Links look like links. Indexes are titles plus a short byline. The page works if the script never loads.
+- **Lobsters**: The list is the product. A title, then date, state, and a few tags. Dense enough to scan, quiet enough to read.
 
 ## What This Is Not
 
