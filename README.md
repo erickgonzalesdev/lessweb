@@ -78,7 +78,7 @@ npm run build
 npm run dev
 ```
 
-Open http://127.0.0.1:8787. From the repository root, `npx wrangler deploy` publishes the Worker.
+Open http://127.0.0.1:8787. From the repository root, `npx wrangler deploy` publishes the Worker. The current deployment is https://lessweb.erickgpersonalacct1.workers.dev.
 
 ## Inspirations (what to emulate)
 
