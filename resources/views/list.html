@@ -1,0 +1,7 @@
+<div id="list">
+  {{if .Notes}}
+  {{range .Notes}}{{template "components.item" .}}{{end}}
+  {{else}}
+  <p class="empty">No notes match.</p>
+  {{end}}
+</div>

@@ -4,6 +4,7 @@
 *.dll
 *.so
 *.dylib
+/app
 
 # Test binary
 *.test
@@ -11,8 +12,15 @@
 # Output of the go coverage tool
 *.out
 
-# Dependency directories
-vendor/
+# Environment
+.env
+.env.backup
+.env.production
+
+# PocketBase data and Laravel storage
+/storage/pb_data/
+/storage/logs/
+/storage/framework/
 
 # IDE
 .idea/
@@ -22,10 +30,3 @@ vendor/
 # OS
 .DS_Store
 Thumbs.db
-
-# Build
-/bin/
-/dist/
-worker/node_modules/
-worker/build/
-worker/.wrangler/

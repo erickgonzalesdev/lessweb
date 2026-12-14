@@ -26,38 +26,41 @@ Fonts: **Geist** (sans) primary, **Instrument Serif** for long-form reading wher
 
 ## Stack
 
-- Go (stdlib preferred, minimal external dependencies)
-- HTMX
-- Server-side templates (`html/template` or `templ`)
-- Custom minimal CSS (no Tailwind, no component frameworks)
-- Single binary deployment
+- [Laravel for Go](https://laravel.com/go/docs) for routing, views, sessions, and CSRF. The Go module is named `app`, which Laravel requires. Go 1.27 or newer.
+- [HTMX](https://htmx.org/) on server-rendered `html/template` views. No Inertia, React, or Tailwind.
+- [PocketBase](https://pocketbase.io/) embedded as the database, in the spirit of [pocketbase-htmx](https://github.com/gobeli/pocketbase-htmx). Laravel owns the HTTP server. PocketBase is bootstrapped in-process and stores notes in `storage/pb_data`. Its own HTTP API is not started.
+- Custom CSS in `design/`. Geist and Instrument Serif. No CSS framework.
 
 ## Repository Structure
 
 ```
 lessweb/
-├── cmd/server/         # Starter application
-├── components/         # HTML fragments and text helpers
-├── design/             # Tokens, base CSS, decisions
-├── examples/           # Static reference pages
-├── internal/           # In-memory store and HTTP handlers
-├── static/             # Geist, Instrument Serif, HTMX
-├── templates/          # Page templates
-├── scripts/            # Cloudflare build
-├── worker/             # Wasm build of the same server
-├── CONTEXT.md          # Project context for further work
+├── main.go                 # laravel.Run
+├── bootstrap/app.go        # Routes, views, template functions, services
+├── routes/web.go
+├── handlers/               # Library, gallery, theme
+├── notes/                  # PocketBase collection
+├── resources/views/        # HTML templates
+├── public/static/          # CSS, fonts, and HTMX served at /static
+├── design/                 # Tokens, base CSS, decisions
+├── components/             # Text helpers used by the templates
+├── examples/               # Static reference pages
+├── static/                 # Font files and HTMX
+├── CONTEXT.md
 └── README.md
 ```
 
 ## Run
 
-Requires Go 1.22 or newer.
+Requires Go 1.27 or newer.
 
 ```sh
-go run ./cmd/server
+cp .env.example .env
+go run . key:generate
+go run .
 ```
 
-Open http://127.0.0.1:8080. The library filters, adds a note, and marks it read. Components are at `/components`. Theme is a cookie. `design/NOTES.md` records the decisions.
+Open http://127.0.0.1:8000. The library filters, adds a note, and marks it read. Components are at `/components`. Theme is a cookie. Notes persist in `storage/pb_data` until that directory is removed. `design/NOTES.md` records the design decisions.
 
 ```sh
 go test ./...
@@ -65,20 +68,11 @@ go test ./...
 
 `examples/list.html` and `examples/reading.html` are the same markup without the server. Fonts load when the pages are served by the app; opened as files, they fall back to Georgia and system-ui.
 
-## Cloudflare
+## Hosting
 
-The connected build runs `npx wrangler deploy` from the repository root and publishes a Worker named `lessweb`. The root `wrangler.jsonc` is that Worker. A `pages_build_output_dir` setting makes `wrangler deploy` look for a static site instead, which is the failure when no `index.html` is present.
+This is a Go process. A host that runs the binary (a VM, Railway, Fly, a container) is enough. `go build -o lessweb .` then `./lessweb` listens on `SERVER_PORT` (8000 by default).
 
-`scripts/cf-build.sh` installs Go 1.24 or newer when the build image does not have it, then compiles the same handlers to WebAssembly. Notes are stored in Workers KV. The local `cmd/server` process still keeps them in memory.
-
-```sh
-cd worker
-npm ci
-npm run build
-npm run dev
-```
-
-Open http://127.0.0.1:8787. From the repository root, `npx wrangler deploy` publishes the Worker. The current deployment is https://lessweb.erickgpersonalacct1.workers.dev.
+Cloudflare Workers cannot run this process. Disconnect a Workers build that still deploys this repository with `npx wrangler deploy`. That pipeline compiled an earlier in-memory server to WebAssembly. It does not run Laravel or PocketBase.
 
 ## Inspirations (what to emulate)
 
@@ -101,4 +95,4 @@ MIT. See `LICENSE`. Fonts are SIL Open Font License (`static/fonts/*OFL.txt`). H
 
 ## Status
 
-Starter is runnable: tokens, base CSS, component gallery, and a small library with HTMX on top of plain HTML forms.
+Starter is runnable: tokens, base CSS, component gallery, and a small library. Laravel for Go renders the HTML, HTMX swaps the fragments, and PocketBase stores the notes.
