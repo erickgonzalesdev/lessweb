@@ -29,7 +29,8 @@ func Index(r *web.Request) *web.Response {
 	p := page.New(r, "Library", "library")
 	p.Query = q
 	p.Tag = tag
-	notes, err := services.From(r).Notes.List(q, tag)
+	p.Mine = r.URL.Query().Get("mine") == "1" && p.User.ID != ""
+	notes, err := services.From(r).Notes.List(q, tag, p.User.ID, p.Mine)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -39,17 +40,19 @@ func Index(r *web.Request) *web.Response {
 
 func Items(r *web.Request) *web.Response {
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
+	mine := r.URL.Query().Get("mine") == "1"
 	if !htmx(r) {
-		return web.Redirect(libraryURL(q)).WithStatus(http.StatusSeeOther)
+		return web.Redirect(libraryURL(q, mine)).WithStatus(http.StatusSeeOther)
 	}
 	p := page.New(r, "Library", "library")
 	p.Query = q
-	notes, err := services.From(r).Notes.List(q, "")
+	p.Mine = r.URL.Query().Get("mine") == "1" && p.User.ID != ""
+	notes, err := services.From(r).Notes.List(q, "", p.User.ID, p.Mine)
 	if err != nil {
 		return web.Fail(err)
 	}
 	p.Notes = notes
-	return web.View("list", p).WithHeader("HX-Push-Url", libraryURL(q))
+	return web.View("list", p).WithHeader("HX-Push-Url", libraryURL(q, p.Mine))
 }
 
 func Store(r *web.Request) *web.Response {
@@ -69,7 +72,7 @@ func Store(r *web.Request) *web.Response {
 		p.DraftTitle = title
 		p.DraftBody = body
 		p.DraftTags = strings.TrimSpace(in.Tags)
-		notes, err := services.From(r).Notes.List("", "")
+		notes, err := services.From(r).Notes.List("", "", p.User.ID, false)
 		if err != nil {
 			return web.Fail(err)
 		}
@@ -82,12 +85,12 @@ func Store(r *web.Request) *web.Response {
 		}
 		return web.View("library", p).WithStatus(http.StatusUnprocessableEntity)
 	}
-	if _, err := services.From(r).Notes.Add(title, body, tags); err != nil {
+	if _, err := services.From(r).Notes.Add(title, body, tags, page.New(r, "", "").User.ID); err != nil {
 		return web.Fail(err)
 	}
 	if htmx(r) {
 		p := page.New(r, "Library", "library")
-		notes, err := services.From(r).Notes.List("", "")
+		notes, err := services.From(r).Notes.List("", "", p.User.ID, false)
 		if err != nil {
 			return web.Fail(err)
 		}
@@ -98,7 +101,8 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	n, ok, err := services.From(r).Notes.Get(r.PathValue("id"))
+	viewer := page.New(r, "", "").User.ID
+	n, ok, err := services.From(r).Notes.Get(r.PathValue("id"), viewer)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -112,7 +116,7 @@ func Show(r *web.Request) *web.Response {
 
 func Read(r *web.Request) *web.Response {
 	id := r.PathValue("id")
-	n, ok, err := services.From(r).Notes.MarkRead(id)
+	n, ok, err := services.From(r).Notes.MarkRead(id, page.New(r, "", "").User.ID)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -135,9 +139,16 @@ func htmx(r *web.Request) bool {
 	return r.Header.Get("HX-Request") == "true"
 }
 
-func libraryURL(q string) string {
-	if q == "" {
+func libraryURL(q string, mine bool) string {
+	v := url.Values{}
+	if q != "" {
+		v.Set("q", q)
+	}
+	if mine {
+		v.Set("mine", "1")
+	}
+	if len(v) == 0 {
 		return "/"
 	}
-	return "/?q=" + url.QueryEscape(q)
+	return "/?" + v.Encode()
 }

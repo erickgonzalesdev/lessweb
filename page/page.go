@@ -4,6 +4,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/notes"
+	"app/services"
 )
 
 // Page is the data every view receives. List fragments use Notes. The reader uses Note.
@@ -20,6 +21,10 @@ type Page struct {
 	DraftTitle string
 	DraftBody  string
 	DraftTags  string
+	DraftName  string
+	DraftEmail string
+	User       notes.User
+	Mine       bool
 }
 
 // New fills the fields that come from the request: title, current nav item, path, and theme.
@@ -34,5 +39,16 @@ func New(r *web.Request, title, name string) Page {
 	if r.URL.RawQuery != "" {
 		path += "?" + r.URL.RawQuery
 	}
-	return Page{Title: title, Page: name, Path: path, Theme: theme}
+	p := Page{Title: title, Page: name, Path: path, Theme: theme}
+	if id, ok := r.Session().Value[string]("user_id"); ok {
+		user, found, err := services.From(r).Notes.FindUser(id)
+		switch {
+		case err != nil:
+		case found:
+			p.User = user
+		default:
+			r.Session().Forget("user_id")
+		}
+	}
+	return p
 }

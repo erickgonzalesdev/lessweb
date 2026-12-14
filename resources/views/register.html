@@ -1,0 +1,23 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h1>Register</h1>
+<p class="lead">Email and a password. No mail is sent. Notes you add after this stay on your account.</p>
+{{if .Error}}<p class="message" role="alert">{{.Error}}</p>{{end}}
+<form class="stack" action="/register" method="post">
+  {{csrfField}}
+  <label>Name
+    <input name="name" type="text" maxlength="80" autocomplete="name" value="{{.DraftName}}">
+  </label>
+  <label>Email
+    <input name="email" type="email" required autocomplete="username" value="{{.DraftEmail}}">
+  </label>
+  <label>Password
+    <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+  </label>
+  <div>
+    <button class="primary" type="submit">Create account</button>
+  </div>
+</form>
+<p class="note">Already registered. <a href="/sign-in">Sign in</a>.</p>
+{{end}}

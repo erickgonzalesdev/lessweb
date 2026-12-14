@@ -4,9 +4,9 @@ You are building a **minimal design system, component library, and project templ
 
 The aesthetic and philosophy are "web suckless": simple, clear, frugal, functional. Inspired by:
 
-- mox (mail server web UIs)
-- Miniflux (feed reader)
+- mox (mail server web UIs), first
 - gamja (IRC web client)
+- Miniflux (feed reader)
 - sourcehut (https://sourcehut.org/, https://sr.ht/)
 - Lobsters (https://lobste.rs/)
 
@@ -24,6 +24,7 @@ Follow the user's design preferences: **Geist** sans-serif as the primary font, 
 8. **Keyboard first** — Focus states are clear. Common actions have shortcuts where appropriate.
 9. **Density where useful, space where reading** — Lists and tables can be dense. Long-form content gets comfortable measure and line height.
 10. **Restraint** — Limited palette. One accent color at most. Prefer near-monochrome.
+11. **A page is a document** — Running text uses a real link. The guide states what the software is in sentences. The library stays a tool. Take that rule from the plain-document sites, not their tone.
 
 ## Visual Language
 

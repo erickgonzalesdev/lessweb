@@ -18,7 +18,7 @@ import (
 
 const collection = "notes"
 
-// Note is one library record.
+// Note is one library record. An empty Owner means the note is on the shared shelf.
 type Note struct {
 	ID      string
 	Title   string
@@ -26,6 +26,8 @@ type Note struct {
 	Tags    []string
 	Created time.Time
 	Read    bool
+	Owner   string
+	Mine    bool
 }
 
 // Store is a PocketBase application used as a database.
@@ -73,17 +75,20 @@ func (s *Store) Close() error {
 }
 
 func (s *Store) ensure() error {
-	if _, err := s.app.FindCollectionByNameOrId(collection); err != nil {
-		col := core.NewBaseCollection(collection)
-		col.Fields.Add(
-			&core.TextField{Name: "title", Required: true, Max: 200},
-			&core.TextField{Name: "body", Required: true, Max: 20000},
-			&core.TextField{Name: "tags", Max: 160},
-			&core.TextField{Name: "written", Required: true, Max: 40},
-			&core.BoolField{Name: "read"},
-		)
+	if err := s.ensureUsers(); err != nil {
+		return err
+	}
+	col, err := s.app.FindCollectionByNameOrId(collection)
+	if err != nil {
+		col = core.NewBaseCollection(collection)
+		col.Fields.Add(noteFields()...)
 		if err := s.app.Save(col); err != nil {
 			return fmt.Errorf("notes collection: %w", err)
+		}
+	} else if col.Fields.GetByName("owner") == nil {
+		col.Fields.Add(&core.TextField{Name: "owner", Max: 15})
+		if err := s.app.Save(col); err != nil {
+			return fmt.Errorf("notes owner: %w", err)
 		}
 	}
 	existing, err := s.app.FindAllRecords(collection)
@@ -94,11 +99,22 @@ func (s *Store) ensure() error {
 		return nil
 	}
 	for _, n := range seedNotes() {
-		if _, err := s.insert(n.Title, n.Body, n.Tags, n.Created, n.Read); err != nil {
+		if _, err := s.insert(n.Title, n.Body, n.Tags, n.Created, n.Read, ""); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func noteFields() []core.Field {
+	return []core.Field{
+		&core.TextField{Name: "title", Required: true, Max: 200},
+		&core.TextField{Name: "body", Required: true, Max: 20000},
+		&core.TextField{Name: "tags", Max: 160},
+		&core.TextField{Name: "written", Required: true, Max: 40},
+		&core.BoolField{Name: "read"},
+		&core.TextField{Name: "owner", Max: 15},
+	}
 }
 
 func seedNotes() []Note {
@@ -143,7 +159,10 @@ func date(y int, m time.Month, d int) time.Time {
 
 // List returns notes that match query and tag, newest first.
 // query matches title, body, or tags, ignoring case. tag matches one tag exactly.
-func (s *Store) List(query, tag string) ([]Note, error) {
+// viewer is the signed-in account id, or empty. Shelf notes are visible to
+// everyone. A note with an owner is visible only to that account.
+// onlyMine limits the result to that account's notes.
+func (s *Store) List(query, tag, viewer string, onlyMine bool) ([]Note, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	records, err := s.app.FindAllRecords(collection)
@@ -154,7 +173,10 @@ func (s *Store) List(query, tag string) ([]Note, error) {
 	tag = strings.ToLower(strings.TrimSpace(tag))
 	out := make([]Note, 0, len(records))
 	for _, rec := range records {
-		n := fromRecord(rec)
+		n := fromRecord(rec, viewer)
+		if !n.visible(viewer, onlyMine) {
+			continue
+		}
 		if q != "" && !strings.Contains(strings.ToLower(n.Title+"\n"+n.Body+"\n"+strings.Join(n.Tags, " ")), q) {
 			continue
 		}
@@ -172,40 +194,49 @@ func (s *Store) List(query, tag string) ([]Note, error) {
 	return out, nil
 }
 
-// Get returns the note with id.
-func (s *Store) Get(id string) (Note, bool, error) {
+// Get returns the note with id when viewer may see it.
+func (s *Store) Get(id, viewer string) (Note, bool, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	rec, err := s.app.FindRecordById(collection, id)
 	if err != nil {
 		return Note{}, false, nil
 	}
-	return fromRecord(rec), true, nil
+	n := fromRecord(rec, viewer)
+	if !n.visible(viewer, false) {
+		return Note{}, false, nil
+	}
+	return n, true, nil
 }
 
 // Add stores a note at the current time and returns it.
-func (s *Store) Add(title, body string, tags []string) (Note, error) {
+// owner is empty for a shelf note, or an account id for a private note.
+func (s *Store) Add(title, body string, tags []string, owner string) (Note, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.insert(title, body, tags, time.Now().UTC(), false)
+	return s.insert(title, body, tags, time.Now().UTC(), false, owner)
 }
 
-// MarkRead marks the note read and returns it.
-func (s *Store) MarkRead(id string) (Note, bool, error) {
+// MarkRead marks the note read and returns it when viewer may see it.
+func (s *Store) MarkRead(id, viewer string) (Note, bool, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	rec, err := s.app.FindRecordById(collection, id)
 	if err != nil {
+		return Note{}, false, nil
+	}
+	n := fromRecord(rec, viewer)
+	if !n.visible(viewer, false) {
 		return Note{}, false, nil
 	}
 	rec.Set("read", true)
 	if err := s.app.Save(rec); err != nil {
 		return Note{}, false, err
 	}
-	return fromRecord(rec), true, nil
+	return fromRecord(rec, viewer), true, nil
 }
 
-func (s *Store) insert(title, body string, tags []string, created time.Time, read bool) (Note, error) {
+func (s *Store) insert(title, body string, tags []string, created time.Time, read bool, owner string) (Note, error) {
 	col, err := s.app.FindCollectionByNameOrId(collection)
 	if err != nil {
 		return Note{}, err
@@ -216,17 +247,19 @@ func (s *Store) insert(title, body string, tags []string, created time.Time, rea
 	rec.Set("tags", strings.Join(tags, " "))
 	rec.Set("written", created.UTC().Format(time.RFC3339))
 	rec.Set("read", read)
+	rec.Set("owner", owner)
 	if err := s.app.Save(rec); err != nil {
 		return Note{}, err
 	}
-	return fromRecord(rec), nil
+	return fromRecord(rec, owner), nil
 }
 
-func fromRecord(rec *core.Record) Note {
+func fromRecord(rec *core.Record, viewer string) Note {
 	created, err := time.Parse(time.RFC3339, rec.GetString("written"))
 	if err != nil {
 		created = rec.GetDateTime("created").Time()
 	}
+	owner := rec.GetString("owner")
 	return Note{
 		ID:      rec.Id,
 		Title:   rec.GetString("title"),
@@ -234,7 +267,16 @@ func fromRecord(rec *core.Record) Note {
 		Tags:    splitTags(rec.GetString("tags")),
 		Created: created,
 		Read:    rec.GetBool("read"),
+		Owner:   owner,
+		Mine:    owner != "" && owner == viewer,
 	}
+}
+
+func (n Note) visible(viewer string, onlyMine bool) bool {
+	if onlyMine {
+		return viewer != "" && n.Owner == viewer
+	}
+	return n.Owner == "" || n.Owner == viewer
 }
 
 func splitTags(s string) []string {

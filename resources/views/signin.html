@@ -1,0 +1,21 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h1>Sign in</h1>
+<p class="lead">The account is a PocketBase user. The session is a cookie.</p>
+{{if .Error}}<p class="message" role="alert">{{.Error}}</p>{{end}}
+<form class="stack" action="/sign-in" method="post">
+  {{csrfField}}
+  <input type="hidden" name="next" value="/">
+  <label>Email
+    <input name="email" type="email" required autocomplete="username" value="{{.DraftEmail}}">
+  </label>
+  <label>Password
+    <input name="password" type="password" required autocomplete="current-password">
+  </label>
+  <div>
+    <button class="primary" type="submit">Sign in</button>
+  </div>
+</form>
+<p class="note">No account yet. <a href="/register">Register</a>.</p>
+{{end}}
