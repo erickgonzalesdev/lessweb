@@ -28,7 +28,10 @@ func ReadingMinutes(s string) int {
 }
 
 // Paragraphs splits s on blank lines. Lines inside a paragraph become spaces.
+// A browser textarea posts CRLF, so those endings are normalized first.
 func Paragraphs(s string) []string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
 	raw := strings.Split(s, "\n\n")
 	out := make([]string, 0, len(raw))
 	for _, p := range raw {

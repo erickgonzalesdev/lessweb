@@ -2,7 +2,7 @@
 
 {{define "content"}}
 <h1>Library</h1>
-<p class="lead">The shelf is shared. A note you add while signed in stays yours. <a href="/guide">How this is built</a>. Filter with the field, or press <kbd>/</kbd>.</p>
+<p class="lead">The shelf is shared. A note you add while signed in stays yours. <a href="/write">Write</a> it as a page, or use the form. <a href="/guide">How this is built</a>. Filter with the field, or press <kbd>/</kbd>.</p>
 <form class="filter" action="/" method="get" role="search">
   <label for="q">Filter</label>
   <input id="q" type="search" name="q" value="{{.Query}}" placeholder="Title or text" autocomplete="off" hx-get="/items{{if .Mine}}?mine=1{{end}}" hx-trigger="input changed delay:200ms, search" hx-target="#list" hx-swap="outerHTML" hx-push-url="false">

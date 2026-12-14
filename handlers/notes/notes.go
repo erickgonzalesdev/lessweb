@@ -55,23 +55,89 @@ func Items(r *web.Request) *web.Response {
 	return web.View("list", p).WithHeader("HX-Push-Url", libraryURL(q, p.Mine))
 }
 
-func Store(r *web.Request) *web.Response {
-	in, err := r.Bind[input]()
+func Write(r *web.Request) *web.Response {
+	return web.View("write", page.New(r, "Write", "write"))
+}
+
+func Save(r *web.Request) *web.Response {
+	title, body, tags, rawTags, msg, err := draft(r)
 	if err != nil {
 		return web.Fail(err)
 	}
-	title := strings.TrimSpace(in.Title)
-	body := strings.TrimSpace(in.Body)
-	tags := stored.ParseTags(in.Tags)
-	if title == "" || body == "" || len([]rune(title)) > maxTitle || len([]rune(body)) > maxBody {
-		p := page.New(r, "Library", "library")
-		p.Error = "Title and text are required."
-		if len([]rune(title)) > maxTitle || len([]rune(body)) > maxBody {
-			p.Error = "Title or text is too long."
-		}
+	if msg != "" {
+		p := page.New(r, "Write", "write")
+		p.Error = msg
 		p.DraftTitle = title
 		p.DraftBody = body
-		p.DraftTags = strings.TrimSpace(in.Tags)
+		p.DraftTags = rawTags
+		return web.View("write", p).WithStatus(http.StatusUnprocessableEntity)
+	}
+	n, err := services.From(r).Notes.Add(title, body, tags, page.New(r, "", "").User.ID)
+	if err != nil {
+		return web.Fail(err)
+	}
+	return web.Redirect("/items/" + n.ID).WithStatus(http.StatusSeeOther)
+}
+
+func Edit(r *web.Request) *web.Response {
+	p := page.New(r, "Edit", "write")
+	n, ok, err := services.From(r).Notes.Get(r.PathValue("id"), p.User.ID)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if !ok || !n.Mine {
+		return missing(r)
+	}
+	p.Note = n
+	p.DraftTitle = n.Title
+	p.DraftBody = n.Body
+	p.DraftTags = strings.Join(n.Tags, " ")
+	return web.View("write", p)
+}
+
+func Revise(r *web.Request) *web.Response {
+	p := page.New(r, "Edit", "write")
+	title, body, tags, rawTags, msg, err := draft(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	id := r.PathValue("id")
+	if msg != "" {
+		n, ok, err := services.From(r).Notes.Get(id, p.User.ID)
+		if err != nil {
+			return web.Fail(err)
+		}
+		if !ok || !n.Mine {
+			return missing(r)
+		}
+		p.Note = n
+		p.Error = msg
+		p.DraftTitle = title
+		p.DraftBody = body
+		p.DraftTags = rawTags
+		return web.View("write", p).WithStatus(http.StatusUnprocessableEntity)
+	}
+	n, ok, err := services.From(r).Notes.Update(id, p.User.ID, title, body, tags)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if !ok {
+		return missing(r)
+	}
+	return web.Redirect("/items/" + n.ID).WithStatus(http.StatusSeeOther)
+}
+
+func Store(r *web.Request) *web.Response {
+	title, body, tags, rawTags, msg, err := draft(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if msg != "" {
+		p := page.New(r, "Library", "library")
+		p.Error = msg
+		p.DraftTitle = title
+		p.DraftBody = body
+		p.DraftTags = rawTags
 		notes, err := services.From(r).Notes.List("", "", p.User.ID, false)
 		if err != nil {
 			return web.Fail(err)
@@ -133,6 +199,24 @@ func Read(r *web.Request) *web.Response {
 
 func missing(r *web.Request) *web.Response {
 	return web.View("notfound", page.New(r, "Not found", "")).WithStatus(http.StatusNotFound)
+}
+
+func draft(r *web.Request) (title, body string, tags []string, rawTags, msg string, err error) {
+	in, err := r.Bind[input]()
+	if err != nil {
+		return "", "", nil, "", "", err
+	}
+	title = strings.TrimSpace(in.Title)
+	body = strings.TrimSpace(in.Body)
+	rawTags = strings.TrimSpace(in.Tags)
+	tags = stored.ParseTags(rawTags)
+	switch {
+	case title == "" || body == "":
+		msg = "Title and text are required."
+	case len([]rune(title)) > maxTitle || len([]rune(body)) > maxBody:
+		msg = "Title or text is too long."
+	}
+	return title, body, tags, rawTags, msg, nil
 }
 
 func htmx(r *web.Request) bool {

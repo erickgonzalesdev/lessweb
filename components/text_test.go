@@ -49,4 +49,8 @@ func TestParagraphs(t *testing.T) {
 	if len(got) != 2 || got[0] != "First line still first." || got[1] != "Second." {
 		t.Fatalf("%#v", got)
 	}
+	crlf := Paragraphs("The first line of the page.\r\n\r\nThe second paragraph stays separate.")
+	if len(crlf) != 2 || crlf[0] != "The first line of the page." || crlf[1] != "The second paragraph stays separate." {
+		t.Fatalf("%#v", crlf)
+	}
 }

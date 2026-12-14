@@ -1,0 +1,19 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<form class="sheet" action="{{if .Note.ID}}/items/{{.Note.ID}}{{else}}/write{{end}}" method="post">
+  {{csrfField}}
+  {{if .Error}}<p class="message" role="alert">{{.Error}}</p>{{end}}
+  <label class="sheet-label" for="title">Title</label>
+  <input id="title" class="sheet-title" name="title" type="text" required maxlength="200" value="{{.DraftTitle}}" placeholder="Title" autocomplete="off">
+  <label class="sheet-label" for="body">Text</label>
+  <textarea id="body" class="sheet-body" name="body" required maxlength="20000" placeholder="Write the page.">{{.DraftBody}}</textarea>
+  <p class="meta">A blank line starts a paragraph. Save, and you are reading it.</p>
+  <label class="sheet-tags">Tags
+    <input name="tags" type="text" maxlength="80" value="{{.DraftTags}}" placeholder="html reading">
+  </label>
+  <div>
+    <button class="primary" type="submit">Save</button>
+  </div>
+</form>
+{{end}}

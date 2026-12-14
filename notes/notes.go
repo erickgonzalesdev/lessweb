@@ -209,6 +209,28 @@ func (s *Store) Get(id, viewer string) (Note, bool, error) {
 	return n, true, nil
 }
 
+// Update changes a note the viewer owns. Shelf notes and other people's notes
+// are left alone.
+func (s *Store) Update(id, viewer, title, body string, tags []string) (Note, bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rec, err := s.app.FindRecordById(collection, id)
+	if err != nil {
+		return Note{}, false, nil
+	}
+	n := fromRecord(rec, viewer)
+	if !n.Mine {
+		return Note{}, false, nil
+	}
+	rec.Set("title", title)
+	rec.Set("body", body)
+	rec.Set("tags", strings.Join(tags, " "))
+	if err := s.app.Save(rec); err != nil {
+		return Note{}, false, err
+	}
+	return fromRecord(rec, viewer), true, nil
+}
+
 // Add stores a note at the current time and returns it.
 // owner is empty for a shelf note, or an account id for a private note.
 func (s *Store) Add(title, body string, tags []string, owner string) (Note, error) {
