@@ -28,3 +28,4 @@ Thumbs.db
 /dist/
 worker/node_modules/
 worker/build/
+worker/.wrangler/
