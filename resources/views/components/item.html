@@ -1,0 +1,9 @@
+<article class="entry{{if not .Read}} unread{{end}}">
+  <h2><a href="/items/{{.ID}}">{{.Title}}</a></h2>
+  <p class="byline">
+    <time datetime="{{.Created.Format "2006-01-02"}}">{{.Created.Format "2 Jan 2006"}}</time>
+    · {{minutes .Body}} min
+    {{if not .Read}}· unread{{end}}
+    {{range .Tags}}<a class="tag" href="/?tag={{.}}">{{.}}</a>{{end}}
+  </p>
+</article>

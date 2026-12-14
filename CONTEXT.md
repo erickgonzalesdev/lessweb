@@ -99,26 +99,24 @@ All interactive elements must have visible focus states.
 - Support progressive enhancement: forms work without HTMX.
 - Keyboard shortcuts can be added via small Alpine-like behavior or pure HTMX + tiny JS only when necessary. Prefer none.
 
-### Go Structure (template project)
+### Application structure
+
+Laravel for Go owns HTTP, views, sessions, and CSRF. HTMX swaps HTML fragments. PocketBase is embedded as the SQLite store (see `notes/`) and is not a second HTTP server. The default Laravel frontend (Inertia, React, Tailwind, Vite) is not part of this app.
 
 ```
-cmd/server/main.go
-internal/
-  handler/
-  template/          # or use embed
-  model/
-static/
-  css/app.css
-  js/htmx.min.js     # or CDN
-templates/
-  base.html
-  components/
+main.go
+bootstrap/app.go
+routes/web.go
+handlers/
+notes/                 # PocketBase collection
+resources/views/       # html/template, including HTMX fragments
+public/static/         # design CSS, fonts, HTMX
+design/
 ```
 
-- Embed static assets with `embed.FS`.
-- Use `html/template` with a clean base layout.
-- Single binary.
-- Minimal dependencies (chi or stdlib router is fine; prefer stdlib if practical).
+- Go 1.27 or newer. The module name is `app`.
+- Views are `html/template` files rendered with `web.View`.
+- One process, one port. Notes persist in `storage/pb_data`.
 
 ## What to Avoid
 

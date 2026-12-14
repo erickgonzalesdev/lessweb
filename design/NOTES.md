@@ -41,4 +41,4 @@ Focus is a 2px ring in the text color, offset so it is not clipped. The skip lin
 
 ## What is left out
 
-No CSS framework, no client framework, no icon set, no shadows, no radius above 2px. The starter keeps notes in memory so the template has no database and no accounts. A deployed app would add a store, a CSRF token, and authentication. This one does not pretend to.
+No CSS framework, no client framework, no icon set, no shadows, no radius above 2px. Notes are PocketBase records. Laravel adds the CSRF field on each form. There are still no accounts.
