@@ -1,0 +1,22 @@
+{
+  "name": "lessweb",
+  "main": "worker/build/worker.mjs",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "LIBRARY",
+      "id": "e8640ca1043e4eeca8b8c1d644dabc75"
+    }
+  ],
+  "build": {
+    "command": "sh scripts/cf-build.sh",
+    "watch_dir": ["cmd", "components", "design", "internal", "static", "templates", "worker", "scripts"]
+  }
+}
