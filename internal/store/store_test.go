@@ -55,3 +55,34 @@ func TestAddAndMarkRead(t *testing.T) {
 		t.Fatal("missing id")
 	}
 }
+
+func TestSnapshotRoundTrip(t *testing.T) {
+	s := Seed()
+	s.Add("Field note", "A sentence worth keeping.", []string{"notes"})
+	s.MarkRead(4)
+	raw, err := s.Snapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := Seed()
+	if err := other.Restore(raw); err != nil {
+		t.Fatal(err)
+	}
+	if got := other.List("", ""); len(got) != 5 || got[0].Title != "Field note" {
+		t.Fatalf("%+v", got)
+	}
+	n, ok := other.Get(4)
+	if !ok || !n.Read {
+		t.Fatal(n, ok)
+	}
+	added := other.Add("After", "Restored ids keep going.", nil)
+	if added.ID != 6 {
+		t.Fatal(added.ID)
+	}
+	if err := other.Restore([]byte(`{"next":1,"notes":[]}`)); err == nil {
+		t.Fatal("empty snapshot should fail")
+	}
+	if got := other.List("", ""); len(got) != 6 || got[0].Title != "After" {
+		t.Fatal("failed restore changed the library")
+	}
+}

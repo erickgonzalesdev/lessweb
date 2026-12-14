@@ -207,7 +207,7 @@ func TestStaticAndGallery(t *testing.T) {
 	}
 	trav := do(t, h, http.MethodGet, "/static/css/../../fs.go", nil, false)
 	loc := trav.Header().Get("Location")
-	if trav.Code == http.StatusMovedPermanently {
+	if trav.Code == http.StatusMovedPermanently || trav.Code == http.StatusTemporaryRedirect || trav.Code == http.StatusPermanentRedirect {
 		followed := do(t, h, http.MethodGet, loc, nil, false)
 		if followed.Code != http.StatusNotFound || strings.Contains(followed.Body.String(), "package lessweb") {
 			t.Fatalf("followed %s -> %d", loc, followed.Code)
