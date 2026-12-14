@@ -25,11 +25,15 @@
         <label>Text
           <textarea name="body" required rows="6" maxlength="20000">{{.DraftBody}}</textarea>
         </label>
+        <label>Tags
+          <input name="tags" type="text" maxlength="80" value="{{.DraftTags}}" placeholder="html reading">
+        </label>
         <div>
           <button class="primary" type="submit">Add note</button>
         </div>
       </form>
     </details>
+    {{if .Tag}}<p class="byline">Tag <a class="tag" href="/?tag={{.Tag}}">{{.Tag}}</a> <a href="/">Clear</a></p>{{end}}
     {{template "list" .}}
   </main>
 </body>

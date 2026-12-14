@@ -30,11 +30,13 @@ type Page struct {
 	Path       string
 	Theme      string
 	Query      string
+	Tag        string
 	Notes      []model.Note
 	Note       model.Note
 	Error      string
 	DraftTitle string
 	DraftBody  string
+	DraftTags  string
 }
 
 // Server serves the starter.
@@ -80,9 +82,11 @@ func (s *Server) Handler() http.Handler {
 
 func (s *Server) library(w http.ResponseWriter, r *http.Request) {
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
+	tag := strings.TrimSpace(r.URL.Query().Get("tag"))
 	p := s.page(r, "Library", "library")
 	p.Query = q
-	p.Notes = s.store.List(q)
+	p.Tag = tag
+	p.Notes = s.store.List(q, tag)
 	s.render(w, http.StatusOK, "library", p)
 }
 
@@ -95,7 +99,7 @@ func (s *Server) items(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("HX-Push-Url", libraryURL(q))
 	p := s.page(r, "Library", "library")
 	p.Query = q
-	p.Notes = s.store.List(q)
+	p.Notes = s.store.List(q, "")
 	s.render(w, http.StatusOK, "list", p)
 }
 
@@ -106,12 +110,14 @@ func (s *Server) create(w http.ResponseWriter, r *http.Request) {
 	}
 	title := strings.TrimSpace(r.FormValue("title"))
 	body := strings.TrimSpace(r.FormValue("body"))
+	tags := parseTags(r.FormValue("tags"))
 	if title == "" || body == "" || len([]rune(title)) > maxTitle || len([]rune(body)) > maxBody {
 		p := s.page(r, "Library", "library")
-		p.Notes = s.store.List("")
+		p.Notes = s.store.List("", "")
 		p.Error = "Title and text are required."
 		p.DraftTitle = title
 		p.DraftBody = body
+		p.DraftTags = strings.TrimSpace(r.FormValue("tags"))
 		if len([]rune(title)) > maxTitle || len([]rune(body)) > maxBody {
 			p.Error = "Title or text is too long."
 		}
@@ -124,11 +130,11 @@ func (s *Server) create(w http.ResponseWriter, r *http.Request) {
 		s.render(w, http.StatusUnprocessableEntity, "library", p)
 		return
 	}
-	s.store.Add(title, body)
+	s.store.Add(title, body, tags)
 	if htmx(r) {
 		w.Header().Set("HX-Push-Url", "/")
 		p := s.page(r, "Library", "library")
-		p.Notes = s.store.List("")
+		p.Notes = s.store.List("", "")
 		s.render(w, http.StatusOK, "list", p)
 		return
 	}
@@ -300,6 +306,41 @@ func safeNext(next string) string {
 		return "/"
 	}
 	return next
+}
+
+func parseTags(s string) []string {
+	fields := strings.FieldsFunc(s, func(r rune) bool {
+		return r == ',' || r == ' ' || r == '\n' || r == '\t'
+	})
+	out := make([]string, 0, len(fields))
+	seen := map[string]bool{}
+	for _, f := range fields {
+		f = strings.ToLower(strings.Trim(f, "#"))
+		if !tagOK(f) || seen[f] {
+			continue
+		}
+		seen[f] = true
+		out = append(out, f)
+		if len(out) == 5 {
+			break
+		}
+	}
+	return out
+}
+
+func tagOK(s string) bool {
+	if s == "" || len(s) > 24 {
+		return false
+	}
+	for i, r := range s {
+		switch {
+		case r >= 'a' && r <= 'z', r >= '0' && r <= '9':
+		case r == '-' && i > 0:
+		default:
+			return false
+		}
+	}
+	return true
 }
 
 func parseID(s string) (int, bool) {

@@ -11,7 +11,7 @@
     <p class="back"><a href="/">Library</a></p>
     <article class="prose">
       <h1>{{.Note.Title}}</h1>
-      <p class="meta">{{.Note.Created.Format "2 Jan 2006"}} · {{minutes .Note.Body}} min</p>
+      <p class="meta">{{.Note.Created.Format "2 Jan 2006"}} · {{minutes .Note.Body}} min {{range .Note.Tags}}<a class="tag" href="/?tag={{.}}">{{.}}</a>{{end}}</p>
       {{template "read_state" .}}
       {{range paragraphs .Note.Body}}
       <p>{{.}}</p>

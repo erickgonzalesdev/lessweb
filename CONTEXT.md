@@ -7,6 +7,8 @@ The aesthetic and philosophy are "web suckless": simple, clear, frugal, function
 - mox (mail server web UIs)
 - Miniflux (feed reader)
 - gamja (IRC web client)
+- sourcehut (https://sourcehut.org/, https://sr.ht/)
+- Lobsters (https://lobste.rs/)
 
 Follow the user's design preferences: **Geist** sans-serif as the primary font, **Instrument Serif** for long-form reading, Swiss style (precise, grid-based, high-contrast, minimal).
 
