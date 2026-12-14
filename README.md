@@ -43,6 +43,7 @@ lessweb/
 ├── internal/           # In-memory store and HTTP handlers
 ├── static/             # Geist, Instrument Serif, HTMX
 ├── templates/          # Page templates
+├── worker/             # Cloudflare Pages build of the same server
 ├── CONTEXT.md          # Project context for further work
 └── README.md
 ```
@@ -62,6 +63,23 @@ go test ./...
 ```
 
 `examples/list.html` and `examples/reading.html` are the same markup without the server. Fonts load when the pages are served by the app; opened as files, they fall back to Georgia and system-ui.
+
+## Cloudflare Pages
+
+`worker/` publishes this server to Cloudflare Pages. Pages runs the same handlers, compiled to WebAssembly, so the live site is the Go app rather than a static copy. Notes are stored in Workers KV. The local `cmd/server` process still keeps them in memory.
+
+Requires Go 1.24 or newer and Node.
+
+```sh
+cd worker
+npm ci
+npm run build
+npm run dev
+```
+
+Open http://127.0.0.1:8787. `npm run deploy` publishes the Pages project `lessweb`.
+
+A Pages build uses root directory `worker`, build command `npm ci && npm run build`, and output directory `pages`. The build environment needs Go 1.24 or newer on `PATH`. Connecting the GitHub repository to that project publishes each push to `main`.
 
 ## Inspirations (what to emulate)
 

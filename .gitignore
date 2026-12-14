@@ -26,3 +26,5 @@ Thumbs.db
 # Build
 /bin/
 /dist/
+worker/node_modules/
+worker/build/

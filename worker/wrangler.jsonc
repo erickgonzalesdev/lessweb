@@ -1,0 +1,11 @@
+{
+  "name": "lessweb",
+  "pages_build_output_dir": "./pages",
+  "compatibility_date": "2026-12-13",
+  "kv_namespaces": [
+    {
+      "binding": "LIBRARY",
+      "id": "e8640ca1043e4eeca8b8c1d644dabc75"
+    }
+  ]
+}

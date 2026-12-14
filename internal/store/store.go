@@ -2,6 +2,8 @@
 package store
 
 import (
+	"encoding/json"
+	"fmt"
 	"strings"
 	"sync"
 	"time"
@@ -131,4 +133,39 @@ func (s *Store) MarkRead(id int) (model.Note, bool) {
 
 func date(y int, m time.Month, d int) time.Time {
 	return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+}
+
+type librarySnapshot struct {
+	Next  int          `json:"next"`
+	Notes []model.Note `json:"notes"`
+}
+
+// Snapshot encodes the library so another process can restore it.
+func (s *Store) Snapshot() ([]byte, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	notes := make([]model.Note, len(s.notes))
+	copy(notes, s.notes)
+	return json.Marshal(librarySnapshot{Next: s.next, Notes: notes})
+}
+
+// Restore replaces the library with a snapshot. A bad snapshot leaves the store unchanged.
+func (s *Store) Restore(data []byte) error {
+	var snap librarySnapshot
+	if err := json.Unmarshal(data, &snap); err != nil {
+		return err
+	}
+	if snap.Next < 1 || len(snap.Notes) == 0 {
+		return fmt.Errorf("empty library")
+	}
+	for _, n := range snap.Notes {
+		if n.ID >= snap.Next {
+			return fmt.Errorf("note %d is not below next id %d", n.ID, snap.Next)
+		}
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.next = snap.Next
+	s.notes = snap.Notes
+	return nil
 }
