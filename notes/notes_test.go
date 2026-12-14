@@ -135,4 +135,14 @@ func TestAccountOwnsANote(t *testing.T) {
 	if len(both) != len(shelf)+1 {
 		t.Fatalf("ada sees %d, shelf %d", len(both), len(shelf))
 	}
+	changed, ok, err := store.Update(private.ID, ada.ID, "Still Ada", "Rewritten.", []string{"reading"})
+	if err != nil || !ok || changed.Title != "Still Ada" || changed.Body != "Rewritten." {
+		t.Fatalf("update %v %v %+v", err, ok, changed)
+	}
+	if _, ok, err := store.Update(private.ID, grace.ID, "Stolen", "No.", nil); err != nil || ok {
+		t.Fatalf("grace update %v %v", err, ok)
+	}
+	if _, ok, err := store.Update(shelf[0].ID, ada.ID, "Shelf edit", "No.", nil); err != nil || ok {
+		t.Fatalf("shelf update %v %v", err, ok)
+	}
 }

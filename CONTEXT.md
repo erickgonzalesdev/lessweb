@@ -25,6 +25,7 @@ Follow the user's design preferences: **Geist** sans-serif as the primary font, 
 9. **Density where useful, space where reading** — Lists and tables can be dense. Long-form content gets comfortable measure and line height.
 10. **Restraint** — Limited palette. One accent color at most. Prefer near-monochrome.
 11. **A page is a document** — Running text uses a real link. The guide states what the software is in sentences. The library stays a tool. Take that rule from the plain-document sites, not their tone.
+12. **Writing looks like reading** — `/write` uses the reading face and measure. A small borrowing from cowyo, rwtxt, and WriteFreely. croc only means: one save, then the reader. Do not let this outrank mox, gamja, or Miniflux.
 
 ## Visual Language
 

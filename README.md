@@ -10,6 +10,7 @@ Follows the design, aesthetics, and functionality of "web suckless" UIs:
 - [sourcehut](https://sourcehut.org/) and [sr.ht](https://sr.ht/) — plain documents, visible links, lists that work without JavaScript
 - [Lobsters](https://lobste.rs/) — a dense story list: title, byline, and small tags
 - [motherfuckingwebsite.com](https://motherfuckingwebsite.com/) — a page is text, and a link looks like a link. That rule, and not the rest of the joke, is what the guide follows.
+- [cowyo](https://github.com/schollz/cowyo), [rwtxt](https://github.com/schollz/rwtxt), and [WriteFreely](https://github.com/writefreely/writefreely) — a note is a page, and writing it looks like reading it. [croc](https://github.com/schollz/croc) is only the last step: one action, then you are done.
 
 ## Philosophy
 
@@ -61,7 +62,7 @@ go run . key:generate
 go run .
 ```
 
-Open http://127.0.0.1:8000. The library filters, adds a note, and marks it read. `/guide` is the document. `/register` and `/sign-in` create a PocketBase user and keep the id in the session cookie. A note added while signed in belongs to that account. The shelf stays readable without one. Components are at `/components`. Theme is a cookie. Notes and accounts persist in `storage/pb_data` until that directory is removed. `design/NOTES.md` records the design decisions.
+Open http://127.0.0.1:8000. The library filters, adds a note, and marks it read. `/write` is the same note as a page: a title, the text, save, and you are reading it. A note you own has Edit. `/guide` is the document. `/register` and `/sign-in` create a PocketBase user and keep the id in the session cookie. A note added while signed in belongs to that account. The shelf stays readable without one. Components are at `/components`. Theme is a cookie. Notes and accounts persist in `storage/pb_data` until that directory is removed. `design/NOTES.md` records the design decisions.
 
 ```sh
 go test ./...

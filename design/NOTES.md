@@ -30,6 +30,12 @@ A running sentence uses a real link: underlined, in the link blue. Chrome stays 
 
 mox comes first: do the task, then stop. gamja is the chrome, one line of links and then the work. Miniflux is the reading. Sourcehut and Lobsters are the list.
 
+## Writing
+
+`/write` is the page you will read. The title and the text use the reading face and the reading measure. A border appears only as a line under the field while it is focused. Tags stay a small labeled field. Save returns the reader.
+
+That page borrows a little from cowyo and rwtxt, where a note is a page you open and change, and from WriteFreely, where writing looks like reading. croc contributes the ending only: one action, then you are done. Edit is on a note you own. The shelf form on the library stays for a quick add.
+
 ## Accounts
 
 An account is a PocketBase `users` record. The session cookie stores its id. Register and sign in are ordinary forms. No mail is sent.
@@ -41,7 +47,7 @@ A note with an empty owner is on the shared shelf. A note written while signed i
 Server-rendered HTML works without JavaScript.
 
 - Filter is `GET /?q=`. HTMX requests `GET /items` and swaps the list.
-- New notes are `POST /items`. HTMX swaps the list and clears the form.
+- New notes are `POST /items`. HTMX swaps the list and clears the form. `/write` posts the same note and redirects to the reader. `POST /items/{id}` saves an edit.
 - Mark read is `POST /items/{id}/read`. HTMX swaps the status. The form still posts on its own.
 - Theme is a normal form. It sets a cookie and redirects back.
 

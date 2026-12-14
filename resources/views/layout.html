@@ -15,6 +15,7 @@
       <a class="wordmark" href="/">lessweb</a>
       <nav class="nav" aria-label="Primary">
         <a href="/"{{if eq .Page "library"}} aria-current="page"{{end}}>Library</a>
+        <a href="/write"{{if eq .Page "write"}} aria-current="page"{{end}}>Write</a>
         <a href="/guide"{{if eq .Page "guide"}} aria-current="page"{{end}}>Guide</a>
         <a href="/components"{{if eq .Page "components"}} aria-current="page"{{end}}>Components</a>
       </nav>

@@ -1,7 +1,7 @@
 {{template "layout" .}}
 
 {{define "content"}}
-<p class="back"><a href="/">Library</a></p>
+<p class="back"><a href="/">Library</a>{{if .Note.Mine}} · <a href="/items/{{.Note.ID}}/edit">Edit</a>{{end}}</p>
 <article class="prose">
   <h1>{{.Note.Title}}</h1>
   <p class="meta">{{.Note.Created.Format "2 Jan 2006"}} · {{minutes .Note.Body}} min {{range .Note.Tags}}<a class="tag" href="/?tag={{.}}">{{.}}</a>{{end}}</p>

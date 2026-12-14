@@ -16,8 +16,12 @@ import (
 
 func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/", notes.Index)
+	route.Get("/write", notes.Write)
+	route.Post("/write", notes.Save)
 	route.Get("/items", notes.Items)
 	route.Post("/items", notes.Store)
+	route.Get("/items/{id}/edit", notes.Edit)
+	route.Post("/items/{id}", notes.Revise)
 	route.Get("/items/{id}", notes.Show)
 	route.Post("/items/{id}/read", notes.Read)
 	route.Get("/guide", account.Guide)
