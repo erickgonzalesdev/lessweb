@@ -68,11 +68,28 @@ go test ./...
 
 `examples/list.html` and `examples/reading.html` are the same markup without the server. Fonts load when the pages are served by the app; opened as files, they fall back to Georgia and system-ui.
 
-## Hosting
+## Railway
 
-This is a Go process. A host that runs the binary (a VM, Railway, Fly, a container) is enough. `go build -o lessweb .` then `./lessweb` listens on `SERVER_PORT` (8000 by default).
+`railway.json` builds the `Dockerfile` and checks `GET /up`. The container listens on `0.0.0.0` and Railway's `PORT`. Notes are PocketBase's SQLite files. Mount a volume at `/data` and set `PB_DATA=/data` so a new deploy keeps them.
 
-Cloudflare Workers cannot run this process. Disconnect a Workers build that still deploys this repository with `npx wrangler deploy`. That pipeline compiled an earlier in-memory server to WebAssembly. It does not run Laravel or PocketBase.
+Set these variables on the service. Do not commit `APP_KEY`.
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_KEY=base64:...
+APP_URL=https://<the railway domain>
+SESSION_DRIVER=cookie
+CACHE_STORE=memory
+QUEUE_CONNECTION=sync
+FEATURE_STORE=memory
+PB_DATA=/data
+LOG_CHANNEL=stderr
+```
+
+Generate the key with `go run . key:generate --show` and paste it into the service variables. `scripts/railway-start.sh` copies `PORT` into `SERVER_PORT`.
+
+Cloudflare Workers cannot run this process. A Workers build that still runs `npx wrangler deploy` for this repository should be disconnected.
 
 ## Inspirations (what to emulate)
 
