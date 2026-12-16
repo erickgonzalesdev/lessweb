@@ -13,6 +13,7 @@ func TestGuideAndAccount(t *testing.T) {
 
 	guide := client.Get("/guide")
 	guide.AssertOK().AssertSee("A website").AssertSee("motherfuckingwebsite.com")
+	guide.AssertSee("Georgia").AssertSee("No typeface file is shipped.")
 	guide.AssertSeeHTML(`href="https://motherfuckingwebsite.com/"`)
 
 	bad := client.WithoutRedirects().Post("/register", url.Values{

@@ -22,16 +22,14 @@ Quality software with a focus on simplicity, clarity, and frugality.
 - Progressive enhancement. Server-rendered HTML is the foundation. HTMX adds interactivity.
 - Keyboard-friendly. Shortcuts and focus are first-class.
 - Tool-like, not product-like. Fast, dense where useful, readable where reading.
-- Swiss precision: consistent spacing, clear alignment, high contrast, restrained palette.
-
-Fonts: **Geist** (sans) primary, **Instrument Serif** for long-form reading where it improves comfort.
+- Spacing, alignment, and contrast do the work. No brand typeface.
 
 ## Stack
 
 - [Laravel for Go](https://laravel.com/go/docs) for routing, views, sessions, and CSRF. The Go module is named `app`, which Laravel requires. Go 1.27 or newer.
 - [HTMX](https://htmx.org/) on server-rendered `html/template` views. No Inertia, React, or Tailwind.
 - [PocketBase](https://pocketbase.io/) embedded as the database, in the spirit of [pocketbase-htmx](https://github.com/gobeli/pocketbase-htmx). Laravel owns the HTTP server. PocketBase is bootstrapped in-process and stores notes in `storage/pb_data`. Its own HTTP API is not started.
-- Custom CSS in `design/`. Geist and Instrument Serif. No CSS framework.
+- Custom CSS in `design/`. The system sans for the interface, Georgia for reading. No font files, and no CSS framework.
 
 ## Repository Structure
 
@@ -43,11 +41,11 @@ lessweb/
 ├── handlers/               # Library, gallery, theme
 ├── notes/                  # PocketBase collection
 ├── resources/views/        # HTML templates
-├── public/static/          # CSS, fonts, and HTMX served at /static
+├── public/static/          # CSS and HTMX served at /static
 ├── design/                 # Tokens, base CSS, decisions
 ├── components/             # Text helpers used by the templates
 ├── examples/               # Static reference pages
-├── static/                 # Font files and HTMX
+├── static/                 # HTMX
 ├── CONTEXT.md
 └── README.md
 ```
@@ -101,6 +99,8 @@ Cloudflare Workers cannot run this process. A Workers build that still runs `npx
 - **sourcehut**: A document, not a dashboard. Links look like links. Indexes are titles plus a short byline. The page works if the script never loads.
 - **Lobsters**: The list is the product. A title, then date, state, and a few tags. Dense enough to scan, quiet enough to read.
 
+The interface face is Miniflux's system sans. A note is Miniflux's default serif, Georgia. gamja's monospace stays on tags and code. No typeface file is part of the page.
+
 ## What This Is Not
 
 - A polished consumer SaaS design system
@@ -110,7 +110,7 @@ Cloudflare Workers cannot run this process. A Workers build that still runs `npx
 
 ## License
 
-MIT. See `LICENSE`. Fonts are SIL Open Font License (`static/fonts/*OFL.txt`). HTMX is Zero-Clause BSD (`static/js/htmx.LICENSE.txt`).
+MIT. See `LICENSE`. HTMX is Zero-Clause BSD (`static/js/htmx.LICENSE.txt`).
 
 ## Status
 

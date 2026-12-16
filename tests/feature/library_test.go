@@ -91,10 +91,12 @@ func TestThemeAndNotFound(t *testing.T) {
 func TestStaticGalleryAndHealth(t *testing.T) {
 	client := tests.New(t)
 
-	client.Get("/static/css/tokens.css").AssertOK().AssertSee("--bg: #ffffff;")
+	css := client.Get("/static/css/tokens.css")
+	css.AssertOK().AssertSee("--bg: #ffffff;").AssertSee("Georgia")
+	css.AssertDontSee("Geist").AssertDontSee("Instrument Serif")
 	client.Get("/static/css/base.css").AssertOK().AssertSee(`@import "tokens.css"`)
 	client.Get("/static/js/htmx.min.js").AssertOK()
-	client.Get("/static/fonts/geist-latin.woff2").AssertOK()
+	client.Get("/static/fonts/geist-latin.woff2").AssertNotFound()
 	client.Get("/components").AssertOK().AssertSee("Open dialog")
 	client.Get("/up").AssertOK()
 	client.Get("/favicon.ico").AssertNoContent()

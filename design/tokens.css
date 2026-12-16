@@ -1,37 +1,7 @@
 /* lessweb tokens.
-   Light is the default. Dark follows the system unless html[data-theme] is set. */
-
-@font-face {
-  font-family: "Geist";
-  src: url("/static/fonts/geist-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  src: url("/static/fonts/geist-mono-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/static/fonts/instrument-serif-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/static/fonts/instrument-serif-italic-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
+   Light is the default. Dark follows the system unless html[data-theme] is set.
+   No font files. The sans stack is Miniflux's UI face. The serif stack is
+   Miniflux's default reading theme. */
 
 :root {
   color-scheme: light;
@@ -45,9 +15,9 @@
   --link: #0242f2;
   --link-hover: #0036c4;
   --selection: #e0e0e0;
-  --font-sans: "Geist", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, Consolas, monospace;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

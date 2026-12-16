@@ -138,8 +138,8 @@ func seedNotes() []Note {
 			Tags:    []string{"type"},
 			Created: date(2026, 12, 5),
 			Read:    true,
-			Body: "Geist carries the interface: navigation, lists, forms, and metadata. Instrument Serif is reserved for reading, where a longer line and a softer rhythm help.\n\n" +
-				"Weight marks the current place. A list title is medium when it is unread and regular when it has been read. Color stays near black and near white. Muted text is for metadata, not for hiding something a person needs.",
+			Body: "The interface is the system sans: navigation, lists, forms, and metadata. A note is Georgia, the reading face from Miniflux's default theme. No typeface file is shipped with the page.\n\n" +
+				"Weight marks the current place. A list title is semibold when it is unread and regular when it has been read. Color stays near black and near white. Muted text is for metadata, not for hiding something a person needs.",
 		},
 		{
 			Title:   "Every element earns its place",

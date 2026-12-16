@@ -21,7 +21,7 @@ COPY scripts/railway-start.sh /app/start
 RUN chmod +x /app/start \
 	&& test -f /app/public/static/css/base.css \
 	&& test -f /app/public/static/js/htmx.min.js \
-	&& test -f /app/public/static/fonts/geist-latin.woff2
+	&& test ! -e /app/public/static/fonts
 
 ENV SERVER_HOST=0.0.0.0 \
 	PB_DATA=/data

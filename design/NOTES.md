@@ -12,11 +12,15 @@ Links inside writing use sourcehut’s link blue (`#0242f2`, `#9ec1ff` in the da
 
 ## Type
 
-Geist is the interface: navigation, lists, forms, and metadata. Instrument Serif is for reading, including the article title. Hierarchy comes from size and weight. Unread titles are medium (560). Read titles are regular.
+No typeface file is shipped. mox does not set one.
+
+The interface is the system sans, Miniflux's UI stack: system-ui, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans. Lobsters' list is Helvetica Neue and Arial. Navigation, the library, and forms use that face. A note, its title, and `/write` use Miniflux's default reading stack: Georgia, Times New Roman, Times, serif.
+
+Tags and code use ui-monospace, then Consolas. gamja is monospace from top to bottom because it is an IRC transcript. This library is not one, so monospace stays on tokens and the header stays the system sans.
+
+Unread titles and the current place are weight 600. Read titles are regular. These faces have no 560 cut, and the type is not tightened with negative letter-spacing.
 
 The reading measure is `66ch`. The page column is `46rem`, wide enough for an index and still an edge the article can sit inside.
-
-Fonts are Latin subset WOFF2 files under `static/fonts/`, licensed under the SIL Open Font License. See `Geist-OFL.txt` and `InstrumentSerif-OFL.txt`.
 
 ## Space
 
