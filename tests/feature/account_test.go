@@ -14,6 +14,8 @@ func TestGuideAndAccount(t *testing.T) {
 	guide := client.Get("/guide")
 	guide.AssertOK().AssertSee("A website").AssertSee("motherfuckingwebsite.com")
 	guide.AssertSeeHTML(`href="https://motherfuckingwebsite.com/"`)
+	guide.AssertSee("werc").AssertSee("no second menu")
+	guide.AssertSeeHTML(`href="https://werc.cat-v.org/"`)
 
 	bad := client.WithoutRedirects().Post("/register", url.Values{
 		"email": {"ada@example.com"}, "password": {"short"},

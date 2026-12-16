@@ -9,6 +9,9 @@ The aesthetic and philosophy are "web suckless": simple, clear, frugal, function
 - Miniflux (feed reader)
 - sourcehut (https://sourcehut.org/, https://sr.ht/)
 - Lobsters (https://lobste.rs/)
+- werc (https://werc.cat-v.org/) — a page's address is its path, and a directory is the list of what is in it
+
+When an inspiration is added, name the one idea it contributes and what in the pages changes because of it. If the pages stay as they are, say why. mox, gamja, and Miniflux stay first unless the request changes that order. A name on the list with no decision is unfinished.
 
 Follow the user's design preferences: **Geist** sans-serif as the primary font, **Instrument Serif** for long-form reading, Swiss style (precise, grid-based, high-contrast, minimal).
 
@@ -26,6 +29,7 @@ Follow the user's design preferences: **Geist** sans-serif as the primary font, 
 10. **Restraint** — Limited palette. One accent color at most. Prefer near-monochrome.
 11. **A page is a document** — Running text uses a real link. The guide states what the software is in sentences. The library stays a tool. Take that rule from the plain-document sites, not their tone.
 12. **Writing looks like reading** — `/write` uses the reading face and measure. A small borrowing from cowyo, rwtxt, and WriteFreely. croc only means: one save, then the reader. Do not let this outrank mox, gamja, or Miniflux.
+13. **A page's address is its path** — From werc. The header is the short tree, and the current item is marked there. A note is a child of the library, so the reader says `Library / Title` and edit says `Library / Title / Edit`. Do not add a second menu. Notes stay in PocketBase.
 
 ## Visual Language
 

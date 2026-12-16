@@ -30,6 +30,20 @@ A running sentence uses a real link: underlined, in the link blue. Chrome stays 
 
 mox comes first: do the task, then stop. gamja is the chrome, one line of links and then the work. Miniflux is the reading. Sourcehut and Lobsters are the list.
 
+## Tree
+
+werc is a web anti-framework: the site is files and directories, and the menu is that tree. The idea taken from it is that a page's address is its path, and a directory is the list of what is in it.
+
+The header is already that short list, and the current item is marked. A sidebar would be a second menu, so it is not added. Notes stay PocketBase records. The library is the directory. A note is a child of it, so the reader says `Library / Title` and Library stays current. Edit says `Library / Title / Edit`, and Library stays current there too. `/write` is a new page, so Write is current and there is no path above it.
+
+## Adding an inspiration
+
+Do this whenever one is added.
+
+1. Name the one idea. Place it after mox, gamja, and Miniflux unless the request changes that order.
+2. Decide the change in the running pages, or write the reason the pages stay as they are.
+3. Put that decision in the guide, in a sentence or two, and in this file. A name on the list with no decision is unfinished.
+
 ## Writing
 
 `/write` is the page you will read. The title and the text use the reading face and the reading measure. A border appears only as a line under the field while it is focused. Tags stay a small labeled field. Save returns the reader.

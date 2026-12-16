@@ -11,6 +11,7 @@ Follows the design, aesthetics, and functionality of "web suckless" UIs:
 - [Lobsters](https://lobste.rs/) — a dense story list: title, byline, and small tags
 - [motherfuckingwebsite.com](https://motherfuckingwebsite.com/) — a page is text, and a link looks like a link. That rule, and not the rest of the joke, is what the guide follows.
 - [cowyo](https://github.com/schollz/cowyo), [rwtxt](https://github.com/schollz/rwtxt), and [WriteFreely](https://github.com/writefreely/writefreely) — a note is a page, and writing it looks like reading it. [croc](https://github.com/schollz/croc) is only the last step: one action, then you are done.
+- [werc](https://werc.cat-v.org/) — a page's address is its path, and a directory is the list of what is in it. The header is that list. A note is `Library / Title`. Notes stay in PocketBase, and there is no second menu.
 
 ## Philosophy
 
@@ -100,6 +101,9 @@ Cloudflare Workers cannot run this process. A Workers build that still runs `npx
 - **Miniflux**: Distraction-free reading view, keyboard navigation, light/dark + serif/sans themes, high information density in lists, clean article rendering.
 - **sourcehut**: A document, not a dashboard. Links look like links. Indexes are titles plus a short byline. The page works if the script never loads.
 - **Lobsters**: The list is the product. A title, then date, state, and a few tags. Dense enough to scan, quiet enough to read.
+- **werc**: The site is a tree. The path is the name of the page. The library is the directory, and a note is a child of it. The header stays the only menu.
+
+When something is added to this list, name the one idea and the change it makes in the pages, or the reason the pages stay as they are. mox, gamja, and Miniflux stay first unless that order is the thing being changed. `design/NOTES.md` is where the decision is written.
 
 ## What This Is Not
 

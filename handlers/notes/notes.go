@@ -80,7 +80,7 @@ func Save(r *web.Request) *web.Response {
 }
 
 func Edit(r *web.Request) *web.Response {
-	p := page.New(r, "Edit", "write")
+	p := page.New(r, "Edit", "library")
 	n, ok, err := services.From(r).Notes.Get(r.PathValue("id"), p.User.ID)
 	if err != nil {
 		return web.Fail(err)
@@ -96,7 +96,7 @@ func Edit(r *web.Request) *web.Response {
 }
 
 func Revise(r *web.Request) *web.Response {
-	p := page.New(r, "Edit", "write")
+	p := page.New(r, "Edit", "library")
 	title, body, tags, rawTags, msg, err := draft(r)
 	if err != nil {
 		return web.Fail(err)

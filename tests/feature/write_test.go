@@ -23,6 +23,7 @@ func TestWriteAndEdit(t *testing.T) {
 	})
 	page.AssertOK().AssertSee("A page").AssertSee("Second paragraph.")
 	page.AssertDontSee("First paragraph. Second paragraph.")
+	page.AssertSeeHTML(`Library</a> / A page`)
 	page.AssertDontSee("Edit")
 
 	client.WithoutRedirects().Post("/register", url.Values{
@@ -34,7 +35,12 @@ func TestWriteAndEdit(t *testing.T) {
 		"body":  {"Kept with the account."},
 	})
 	written.AssertOK().AssertSee("Only the page").AssertSeeHTML(">Edit</a>")
+	written.AssertSeeHTML(`Library</a> / Only the page / <a`)
 	id := noteID(t, written.Body)
+
+	edit := client.Get("/items/" + id + "/edit")
+	edit.AssertOK().AssertSeeHTML(`Library</a> / <a href="/items/` + id + `">Only the page</a> / Edit`)
+	edit.AssertSeeHTML(`<a href="/" aria-current="page">Library</a>`)
 
 	edited := client.Post("/items/"+id, url.Values{
 		"title": {"Only the page"},
