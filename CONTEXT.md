@@ -13,8 +13,6 @@ The aesthetic and philosophy are "web suckless": simple, clear, frugal, function
 
 When an inspiration is added, name the one idea it contributes and what in the pages changes because of it. If the pages stay as they are, say why. mox, gamja, and Miniflux stay first unless the request changes that order. A name on the list with no decision is unfinished.
 
-Follow the user's design preferences: **Geist** sans-serif as the primary font, **Instrument Serif** for long-form reading, Swiss style (precise, grid-based, high-contrast, minimal).
-
 ## Core Principles
 
 1. **Justification** — Every pixel must have a reason. If an element is there "just because," remove it.
@@ -63,9 +61,15 @@ Use a single accent only when it carries meaning (links, primary action, current
 
 ### Typography
 
-- Primary: `Geist`, `system-ui`, sans-serif
-- Long-form / reading: `Instrument Serif`, Georgia, serif
-- Monospace (code, technical data): `Geist Mono` or `ui-monospace`
+Ship no font files. mox does not set a brand face, and neither does this.
+
+The interface is Miniflux's UI stack: `system-ui`, then Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif. Lobsters' list is Helvetica Neue and Arial, which sit in that stack.
+
+A note and `/write` use Miniflux's default reading theme: `Georgia`, Times New Roman, Times, serif.
+
+Tags and code use `ui-monospace`, Consolas, monospace. gamja sets its whole client in monospace because the work is an IRC transcript. Here that face stays on tokens, and the header stays the system sans.
+
+Current and unread text uses weight 600. Do not invent a weight these faces do not have.
 
 Scale (example):
 - Body: 16px / 1.5
@@ -116,7 +120,7 @@ routes/web.go
 handlers/
 notes/                 # PocketBase collection
 resources/views/       # html/template, including HTMX fragments
-public/static/         # design CSS, fonts, HTMX
+public/static/         # design CSS and HTMX
 design/
 ```
 
