@@ -67,7 +67,7 @@ Open http://127.0.0.1:8000. The library filters, adds a note, and marks it read.
 go test ./...
 ```
 
-`examples/list.html` and `examples/reading.html` are the same markup without the server. Fonts load when the pages are served by the app; opened as files, they fall back to Georgia and system-ui.
+`examples/list.html` and `examples/reading.html` are the same markup without the server. They use the system sans and Georgia, the same stacks the app serves.
 
 ## Railway
 
